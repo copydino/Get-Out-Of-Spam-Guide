@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Out of Spam - Interactive Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .progress-bar {
+            background: white;
+            border-radius: 20px;
+            padding: 4px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            height: 8px;
+            border-radius: 16px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .nav-tab {
+            background: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav-tab.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .nav-tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .problem-category {
+            background: #f8f9fa;
+            border-left: 4px solid #e74c3c;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .problem-category h3 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .problem-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .problem-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.1);
+        }
+        
+        .problem-item strong {
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .checklist {
+            background: #e8f5e8;
+            border-left: 4px solid #4CAF50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .checklist h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .checklist-item:hover {
+            background: #f1f8e9;
+        }
+        
+        .checklist-item input[type="checkbox"] {
+            margin-right: 12px;
+            margin-top: 4px;
+            cursor: pointer;
+            transform: scale(1.2);
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .success-tip {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .success-tip h4 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #667eea;
+        }
+        
+        .timeline-item {
+            position: relative;
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 25px;
+            width: 12px;
+            height: 12px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+        
+        .action-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 10px 5px 10px 0;
+        }
+        
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .completion-badge {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            
+            .nav-tab {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+                font-size: 0.9rem;
+                padding: 14px 12px;
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            .content-section {
+                padding: 20px 15px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .problem-category {
+                padding: 15px;
+                margin: 15px 0;
+            }
+            
+            .problem-category h3 {
+                font-size: 1.1rem;
+            }
+            
+            .problem-item {
+                padding: 18px 15px;
+                margin: 12px 0;
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
+                cursor: pointer;
+                min-height: 60px;
+                display: flex;
+                align-items: center;
+            }
+            
+            .problem-item strong {
+                font-size: 1rem;
+                line-height: 1.4;
+            }
+            
+            .checklist {
+                padding: 15px;
+                margin: 15px 0;
+            }
+            
+            .checklist-item {
+                padding: 18px 15px;
+                margin: 12px 0;
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
+                min-height: 60px;
+                align-items: flex-start;
+            }
+            
+            .checklist-item input[type="checkbox"] {
+                margin-right: 15px;
+                margin-top: 6px;
+                transform: scale(1.5);
+                cursor: pointer;
+                touch-action: manipulation;
+                min-width: 20px;
+                min-height: 20px;
+            }
+            
+            .checklist-item span {
+                font-size: 1rem;
+                line-height: 1.4;
+                flex: 1;
+            }
+            
+            .timeline {
+                padding-left: 20px;
+            }
+            
+            .timeline-item {
+                padding: 18px 15px;
+                margin: 15px 0;
+            }
+            
+            .timeline-item::before {
+                left: -32px;
+                top: 30px;
+                width: 14px;
+                height: 14px;
+            }
+            
+            .action-button {
+                width: 100%;
+                padding: 16px 24px;
+                font-size: 1.1rem;
+                margin: 20px 0 10px 0;
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            .warning-box, .success-tip {
+                padding: 18px 15px;
+                margin: 15px 0;
+            }
+            
+            .warning-box h4, .success-tip h4 {
+                font-size: 1.1rem;
+                margin-bottom: 12px;
+            }
+            
+            .warning-box p, .success-tip p {
+                font-size: 0.95rem;
+                line-height: 1.5;
+            }
+        }
+        
+        /* Additional mobile touch improvements */
+        @media (max-width: 480px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .nav-tab {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        let completedTasks = 0;
+        let totalTasks = 0;
+        
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+        
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+            if (element.classList.contains('checked')) {
+                element.style.background = '#e8f5e8';
+                element.style.borderColor = '#4CAF50';
+            } else {
+                element.style.background = 'white';
+                element.style.borderColor = '#e9ecef';
+            }
+        }
+        
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            totalTasks = checkboxes.length;
+            completedTasks = Array.from(checkboxes).filter(cb => cb.checked).length;
+            
+            const percentage = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+            
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = `Progress: ${percentage}% Complete (${completedTasks}/${totalTasks} tasks)`;
+        }
+        
+        // Initialize progress on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+        });
+    </script>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Get Out of Spam</h1>
+            <p>Complete Email Deliverability Recovery Guide</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div id="progressText">Progress: 0% Complete</div>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('diagnosis')">🔍 Diagnosis</button>
+            <button class="nav-tab" onclick="showSection('testing')">🧪 Testing</button>
+            <button class="nav-tab" onclick="showSection('recovery')">💪 Recovery</button>
+            <button class="nav-tab" onclick="showSection('advanced')">⚡ Advanced</button>
+            <button class="nav-tab" onclick="showSection('prevention')">🛡️ Prevention</button>
+        </div>
+        
+        <div id="diagnosis" class="content-section active">
+            <h2 class="section-title">🔍 Root Cause Diagnosis</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 30px; color: #666;">First, let's identify why your emails are landing in spam. Check each category below:</p>
+            
+            <div class="problem-category">
+                <h3>🔐 Authentication Issues (#1 Culprit)</h3>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Missing/Broken SPF Records</strong>
+                    Your domain can't prove you're authorized to send emails, so providers assume you're a spammer.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>DKIM Not Set Up</strong>
+                    No cryptographic signature = ISPs think your email might be tampered with.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>DMARC Policy Problems</strong>
+                    Either missing DMARC or misaligned SPF/DKIM causing authentication failures.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Domain/IP Mismatch</strong>
+                    Sending from IPs that don't match your authentication records.
+                </div>
+            </div>
+            
+            <div class="problem-category">
+                <h3>💥 Reputation Disasters</h3>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>IP Address Blacklisted</strong>
+                    Your sending IP is on spam blacklists from previous abuse.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Domain Reputation Poisoned</strong>
+                    Your domain itself is flagged due to spam complaints or bad content.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Email Service Provider Issues</strong>
+                    Using a bulk email service that spammers have abused.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>New Domain/IP Warmup Failure</strong>
+                    Started sending high volumes immediately without building trust.
+                </div>
+            </div>
+            
+            <div class="problem-category">
+                <h3>📉 Engagement Death Spiral</h3>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Low Open Rates (Below 10%)</strong>
+                    ISPs interpret consistent low opens as unwanted mail.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>High Spam Complaint Rates</strong>
+                    Even 0.1% complaints can trigger filtering. Above 0.3% = disaster.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Poor Click-Through Rates</strong>
+                    Low engagement signals your content isn't valuable.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Immediate Deletes</strong>
+                    People consistently delete emails without reading.
+                </div>
+            </div>
+            
+            <div class="problem-category">
+                <h3>🚩 Content Red Flags</h3>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Spam Trigger Words</strong>
+                    "FREE!", "LIMITED TIME!", "URGENT", "GUARANTEED" in subject/content.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Excessive Caps & Punctuation</strong>
+                    WRITING LIKE THIS!!!! triggers aggressive language filters.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Poor HTML Structure</strong>
+                    Broken HTML, excessive CSS, missing alt text.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Image-Heavy Content</strong>
+                    Mostly images with little text looks like hidden spam.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Suspicious Links</strong>
+                    URL shorteners, bad domains, too many links.
+                </div>
+            </div>
+            
+            <div class="problem-category">
+                <h3>📋 List Management Failures</h3>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Purchased/Scraped Lists</strong>
+                    Recipients never opted in = high complaint rates.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>No Double Opt-In</strong>
+                    Single opt-in allows typos, fake emails, spam traps.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Ignoring Unsubscribes</strong>
+                    Continuing to email people who unsubscribed.
+                </div>
+                <div class="problem-item" onclick="toggleCheck(this)">
+                    <strong>Stale List Syndrome</strong>
+                    List full of old, inactive addresses turned into spam traps.
+                </div>
+            </div>
+            
+            <button class="action-button" onclick="showSection('testing')">Next: Test Your Setup →</button>
+        </div>
+        
+        <div id="testing" class="content-section">
+            <h2 class="section-title">🧪 Diagnostic Testing</h2>
+            
+            <div class="checklist">
+                <h3>Step 1: Email Placement Test</h3>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Create 2 Gmail test accounts</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Send test email to both accounts</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Check placement: Inbox, Promotions, or Spam?</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Verify SPF, DKIM, DMARC in email headers</span>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <h3>Step 2: Reputation Check</h3>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Set up Google Postmaster Tools (postmaster.google.com)</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Check domain reputation status</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Check IP reputation status</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Verify spam rate is 0.1% or less</span>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <h3>Step 3: Technical Scan</h3>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Run Mailgenius deliverability test</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Check MXtoolbox for blacklist status</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Verify PTR (reverse DNS) records</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Check List-Unsubscribe headers</span>
+                </div>
+            </div>
+            
+            <div class="warning-box">
+                <h4>⚠️ Red Alert Indicators</h4>
+                <p>If any of these are true, skip to Advanced Recovery:</p>
+                <ul>
+                    <li>Domain reputation shows "Bad" or "Low"</li>
+                    <li>Spam rate above 0.3%</li>
+                    <li>Multiple blacklist hits</li>
+                    <li>Authentication completely failing</li>
+                </ul>
+            </div>
+            
+            <button class="action-button" onclick="showSection('recovery')">Next: Start Recovery →</button>
+        </div>
+        
+        <div id="recovery" class="content-section">
+            <h2 class="section-title">💪 Reputation Recovery Strategy</h2>
+            
+            <div class="warning-box">
+                <h4>🎯 The Brutal Truth</h4>
+                <p>Your massive list is worthless if nobody opens your emails. You're better off with 100 engaged subscribers than 10,000 dead ones. Recovery focuses on engagement metrics, not list size.</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Phase 1: Gmail Tab Optimization</h3>
+                    <p>Before tackling spam, ensure emails reach Primary tab instead of Promotions. This maximizes engagement when emails do get through.</p>
+                    <div class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span>Optimize subject lines for Primary tab placement</span>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span>Remove promotional language from content</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>Phase 2: Engagement-Based Recovery</h3>
+                    <p><strong>Target:</strong> 25-35% open rates, 8-15% click rates</p>
+                    <div class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span>Segment to ONLY 2-week recent openers</span>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span>Create high-engagement content (direct value, actionable advice)</span>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span>Send daily for 2 weeks, monitor Google Postmaster</span>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span>Achieve "High" domain reputation status</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>Phase 3: Strategic List Re-expansion</h3>
+                    <p>Only expand after achieving "High" reputation</p>
+                    <div class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span>Expand to 3-week openers, monitor 1-2 weeks</span>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span>Progress to 4-week openers if engagement holds</span>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span>Expand to 6-week openers</span>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span>Settle on 8-week maximum for regular sending</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <h3>Phase 4: Inactive Subscriber Management</h3>
+                    <div class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span>Weekly broadcast to complete list (best content only)</span>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span>Create re-engagement campaigns for sleeping subscribers</span>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" onchange="updateProgress()">
+                        <span>Use casual, personal subject lines for revival</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="success-tip">
+                <h4>💡 Recovery Hacks That Actually Work</h4>
+                <p><strong>Low-Friction Engagement:</strong> Subject lines like "quick check" often bypass filtering and generate needed opens/replies.</p>
+                <p><strong>Welcome Sequence Fix:</strong> If new subscriber emails hit spam, use casual check-in messaging that establishes relationship without appearing promotional.</p>
+                <p><strong>Reply Amplification:</strong> Ask questions that encourage replies - ISPs see this as strong engagement signal.</p>
+            </div>
+            
+            <div class="warning-box">
+                <h4>⏰ Timeline Reality Check</h4>
+                <p>Reputation fixing requires <strong>6 weeks minimum</strong> of consistent high engagement. Most people give up after 2-3 weeks. Don't be most people.</p>
+                <p>Gaps in sending can reset progress - consistency is critical!</p>
+            </div>
+            
+            <button class="action-button" onclick="showSection('advanced')">Next: Advanced Techniques →</button>
+        </div>
+        
+        <div id="advanced" class="content-section">
+            <h2 class="section-title">⚡ Advanced Recovery Techniques</h2>
+            
+            <div class="warning-box">
+                <h4>🚨 When Standard Recovery Fails</h4>
+                <p>If you've followed the recovery plan for 6+ weeks without improvement, you need these nuclear options:</p>
+            </div>
+            
+            <div class="problem-category">
+                <h3>🔄 Infrastructure Reset</h3>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Contact ESP to request fresh IP address</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Present case professionally, emphasize best practices commitment</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Restart warming process with new IP</span>
+                </div>
+            </div>
+            
+            <div class="problem-category">
+                <h3>🏠 Complete Domain Migration</h3>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Register new sending domain</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Set up proper authentication (SPF, DKIM, DMARC)</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Use domain warming tools/services</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Start with most engaged segments only</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Communicate domain change to subscribers</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Gradually migrate full list using proven protocols</span>
+                </div>
+            </div>
+            
+            <div class="success-tip">
+                <h4>🎯 Advanced Engagement Tactics</h4>
+                <p><strong>Subject Line Psychology:</strong> Stop overthinking - sometimes "boring" wins. "Updates for you" often outperforms clever copy.</p>
+                <p><strong>Preview Text Minimization:</strong> Keep preview text short to increase open curiosity.</p>
+                <p><strong>Sender Recognition:</strong> Use consistent, recognizable sender name and imagery.</p>
+                <p><strong>Content Strategy:</strong> Craft subject lines that spark curiosity without appearing salesy. Include questions that encourage replies.</p>
+            </div>
+            
+            <div class="warning-box">
+                <h4>🔥 The Reputation Death Spiral</h4>
+                <p>Once you hit spam folders, it creates a vicious cycle:</p>
+                <p>Lower visibility → Lower engagement → Worse reputation → More spam filtering → Even lower engagement</p>
+                <p><strong>This is why prevention is crucial and recovery is extremely difficult once caught.</strong></p>
+            </div>
+            
+            <button class="action-button" onclick="showSection('prevention')">Next: Prevention →</button>
+        </div>
+        
+        <div id="prevention" class="content-section">
+            <h2 class="section-title">🛡️ Prevention Best Practices</h2>
+            
+            <div class="success-tip">
+                <h4>🎯 Remember: Prevention is the Best Cure!</h4>
+                <p>It's 10x easier to maintain good deliverability than to recover from spam issues.</p>
+            </div>
+            
+            <div class="checklist">
+                <h3>🧹 List Hygiene Automation</h3>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Use Neverbounce/Xverify on opt-in pages</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Auto-remove non-openers in first week</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Set up "List Cleaner" automation (60-day non-openers to weekly-only)</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Implement "Unsubscribe Safety" (remove from ALL lists when someone unsubs)</span>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <h3>🔐 Authentication Setup</h3>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Set up SPF record correctly</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Configure DKIM signing</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Implement DMARC policy (start with p=none)</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Set up proper PTR records</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Add List-Unsubscribe headers</span>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <h3>📝 Content Best Practices</h3>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Avoid spam trigger words in subject lines</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Balance text-to-image ratio (more text than images)</span>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" onchange="updateProgress()">
+                    <span>Use clean, valid HTML structure</span>
+                </div>
+                <div class="checklist-item">
+                &copy; 2025 Copy Dino. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>
